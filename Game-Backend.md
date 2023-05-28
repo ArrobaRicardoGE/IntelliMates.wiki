@@ -20,10 +20,13 @@ Flushing data twice without waiting for master input will result in undefined be
 Communication occurs in turns, meaning that one should read after every write (the opposite doesn't apply), to guarantee good behaviour.
 
 ### Main process writes.
-To write, first add data to the buffer via PipeWrapper.add(), then use PipeWrapper.write_data(), which will add a EOL to your data
+To write, first add data to the buffer via `PipeWrapper.add()`, then use `PipeWrapper.write_data()`, which will add a EOL to your data
 and write it in the pipe
 
 ### Main process reads.
 Reading will read the entire buffer, which can then be used using the string or a stringstream. Reads will wait until there is data in the buffer and then read it all, unless it timesout, in which case it returns an empty string.
+
+# Linking Libraries
+Game Backend use c++ gtest and glog, you have to install them before using this. When compiling link the files with -lglog -lgtest
 
 
